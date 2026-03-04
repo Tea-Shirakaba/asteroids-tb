@@ -6,6 +6,7 @@ dist/
 wheels/
 *.egg-info
 game_state.jsonl
+source_dot_venv_bin_activate.txt
 
 # Virtual environments
 .venv
