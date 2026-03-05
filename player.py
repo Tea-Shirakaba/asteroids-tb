@@ -2,10 +2,14 @@ from circleshape import CircleShape
 import constants
 import pygame
 
+
 class Player(CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, constants.PLAYER_RADIUS)
         self.rotation = 0
+ 
+    def rotate(self, dt):
+        self.rotation = self.rotation + (constants.PLAYER_TURN_SPEED * dt)
 
     def triangle(self):
         forward = pygame.Vector2(0, 1).rotate(self.rotation)
@@ -17,3 +21,11 @@ class Player(CircleShape):
 
     def draw(self, screen):
         pygame.draw.polygon(screen, "white", self.triangle(), constants.LINE_WIDTH)
+            
+    def update(self, dt):
+        keys = pygame.key.get_pressed()
+
+        if keys[pygame.K_o]:
+            self.rotate(-dt)
+        if keys[pygame.K_u]:
+            self.rotate(dt)

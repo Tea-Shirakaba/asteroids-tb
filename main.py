@@ -16,6 +16,7 @@ def main():
                 return
         for event in pygame.event.get():
             pass
+        player.update(dt)
         screen.fill("black")
         player.draw(screen)
         pygame.display.flip()
