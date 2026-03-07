@@ -8,6 +8,7 @@ class Player(CircleShape):
     def __init__(self, x, y):
         super().__init__(x, y, constants.PLAYER_RADIUS)
         self.rotation = 0
+        self.cd = 0
     
     def rotate(self, dt):
         self.rotation = self.rotation + (constants.PLAYER_TURN_SPEED * dt)
@@ -25,6 +26,7 @@ class Player(CircleShape):
             
     def update(self, dt):
         keys = pygame.key.get_pressed()
+        self.cd -= dt
 
         if keys[pygame.K_o]:
             self.rotate(-dt)
@@ -35,7 +37,10 @@ class Player(CircleShape):
         if keys[pygame.K_PERIOD]:
             self.move(dt)
         if keys[pygame.K_SPACE]:
+            if self.cd > 0:
+                return
             self.shoot()
+            self.cd = constants.PLAYER_SHOOT_COOLDOWN_SECONDS
 
     def move(self, dt):
         unit_vector = pygame.Vector2(0, 1)
