@@ -34,6 +34,11 @@ def main():
             obj.draw(screen)
         updatable.update(dt)
         for ast in asteroids:
+            for sh in shots:
+                if ast.collides_with(sh):
+                    log_event("asteroid_shot")
+                    pygame.sprite.Sprite.kill(sh)
+                    pygame.sprite.Sprite.kill(ast)
             if ast.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
