@@ -38,7 +38,7 @@ def main():
                 if ast.collides_with(sh):
                     log_event("asteroid_shot")
                     pygame.sprite.Sprite.kill(sh)
-                    pygame.sprite.Sprite.kill(ast)
+                    ast.split()
             if ast.collides_with(player):
                 log_event("player_hit")
                 print("Game over!")
